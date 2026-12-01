@@ -10,6 +10,21 @@
   force = true
 
 [[redirects]]
+  from = "https://xduo.brettt.com/privacy"
+  to = "/xduo/privacy.html"
+  status = 200
+
+[[redirects]]
+  from = "https://xduo.brettt.com/support"
+  to = "/xduo/support.html"
+  status = 200
+
+[[redirects]]
+  from = "https://xduo.brettt.com/terms"
+  to = "/xduo/terms.html"
+  status = 200
+
+[[redirects]]
   from = "https://xduo.brettt.com/*"
   to = "/xduo/:splat"
   status = 200
