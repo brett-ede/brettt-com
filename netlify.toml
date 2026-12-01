@@ -2,6 +2,17 @@
   command = "npm run build"
   publish = "dist"
 
+# xduo.brettt.com serves the static pages in public/xduo. The personal site stays on brettt.com.
+[[redirects]]
+  from = "https://xduo.brettt.com/"
+  to = "/xduo/index.html"
+  status = 200
+
+[[redirects]]
+  from = "https://xduo.brettt.com/*"
+  to = "/xduo/:splat"
+  status = 200
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
