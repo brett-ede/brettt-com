@@ -53,6 +53,13 @@ h2 {
 p { margin: 8px 0 16px; }
 a { color: var(--accent); text-underline-offset: 3px; }
 .tagline { color: var(--muted); margin: 0; font-size: 14px; }
+.shot { margin: 28px 0 8px; }
+.shot img {
+  width: min(100%, 360px);
+  height: auto;
+  border-radius: 28px;
+  display: block;
+}
 ul { padding-left: 22px; }
 li { margin: 6px 0; }
 .card {
