@@ -1,6 +1,7 @@
 import { useLayoutEffect } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { site } from '../data'
+import { ThemeSwitch } from './ThemeSwitch'
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
   isActive ? 'nav-link is-active' : 'nav-link'
@@ -29,9 +30,12 @@ export function Layout() {
         Skip to content
       </a>
       <header className="site-header">
-        <NavLink to="/" className="wordmark" end>
-          brettt
-        </NavLink>
+        <div className="brand">
+          <NavLink to="/" className="wordmark" end>
+            brettt
+          </NavLink>
+          <ThemeSwitch />
+        </div>
         <nav aria-label="Primary">
           <NavLink to="/" className={navClass} end>
             Work
