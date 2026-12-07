@@ -326,11 +326,6 @@ textarea {
   filter: none;
 }
 
-.work-media-rounded,
-.work-media-rounded img {
-  border-radius: 1.15rem;
-}
-
 .about section {
   border-top: 1px solid var(--rule);
 }
@@ -480,16 +475,8 @@ textarea {
   width: min(100%, 24rem);
 }
 
-.case-rounded .case-hero-image,
-.case-rounded .case-gallery figure,
-.case-rounded .case-hero-image img,
 .case-rounded .case-gallery img {
   border-radius: 1.6rem;
-}
-
-.case-rounded .case-hero-image,
-.case-rounded .case-gallery figure {
-  overflow: hidden;
 }
 
 .more-work {
