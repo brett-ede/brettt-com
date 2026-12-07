@@ -2,95 +2,389 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>XDuo</title>
+    <script>
+      (function () {
+        var c = "dark";
+        try { c = localStorage.getItem("xduo-theme") || "dark"; } catch (e) {}
+        var d = c === "dark" || (c === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = d ? "dark" : "light";
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>XDuo: Xbox Cloud Gaming for iPhone Duo</title>
     <meta
       name="description"
-      content="Xbox Cloud Gaming on iPhone Duo. A controller on the bottom screen, your own controller, or the full screen in landscape."
+      content="Xbox Cloud Gaming on iPhone Duo. The game on the top screen and a full controller on the bottom. Or your own controller, or the full screen in landscape."
     />
-    <link rel="icon" href="/icon.png" />
+    <link rel="canonical" href="https://xduo.brettt.com/" />
+    <meta name="apple-itunes-app" content="app-id=6840231447" />
+    <meta name="theme-color" content="#05070b" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/icon.png" sizes="256x256" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="XDuo" />
+    <meta property="og:url" content="https://xduo.brettt.com/" />
+    <meta property="og:title" content="XDuo: Xbox Cloud Gaming for iPhone Duo" />
+    <meta property="og:description" content="The game on the top screen. A full controller on the bottom." />
+    <meta property="og:image" content="https://xduo.brettt.com/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The XDuo logo beside an iPhone Duo with a racing game on the top screen and a controller on the bottom." />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="/site.css" />
   </head>
   <body>
-    <main>
-      <header>
-        <img class="mark" src="/icon.png" alt="" />
-        <h1>XDuo</h1>
-        <p class="tagline">Xbox Cloud Gaming on iPhone Duo.</p>
-      </header>
-
-      <figure class="viewer">
-        <div class="stage">
-          <img
-            id="shot"
-            src="/shots/play.jpg"
-            width="720"
-            height="1023"
-            alt="Xbox Cloud Gaming on the top screen and a black controller on the bottom."
-          />
-          <button type="button" class="step prev" data-step="-1" aria-label="Previous screenshot"></button>
-          <button type="button" class="step next" data-step="1" aria-label="Next screenshot"></button>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="/">
+          <img class="logo logo-dark" src="/logo.webp" alt="XDuo" width="125" height="40" /><img class="logo logo-light" src="/logo-on-light.webp?v=3" alt="XDuo" width="125" height="40" />
+        </a>
+        <nav class="nav-links" aria-label="Site">
+          <a class="wide" href="#how">How it works</a>
+          <a class="wide" href="#features">Features</a>
+          <a href="/support">Support</a>
+        </nav>
+        <div class="theme-switch" role="group" aria-label="Appearance">
+          <button type="button" data-theme-choice="light" aria-label="Light" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+          <button type="button" data-theme-choice="dark" aria-label="Dark" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+          <button type="button" data-theme-choice="system" aria-label="System" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
         </div>
-        <figcaption>Open in portrait. The game is on top and the controller is on the bottom.</figcaption>
-        <div class="thumbs" role="tablist" aria-label="Screenshots">
-          <button type="button" role="tab" aria-selected="true" aria-label="Play" data-src="/shots/play.jpg" data-alt="Xbox Cloud Gaming on the top screen and a black controller on the bottom." data-caption="Open in portrait. The game is on top and the controller is on the bottom.">
-            <img src="/shots/play-thumb.jpg" alt="" />
-          </button>
-          <button type="button" role="tab" aria-label="Library" data-src="/shots/library.jpg" data-alt="A signed-in Xbox library on the top screen and a black controller on the bottom." data-caption="Signed in. Your games stay on the top screen.">
-            <img src="/shots/library-thumb.jpg" alt="" />
-          </button>
-          <button type="button" role="tab" aria-label="Game" data-src="/shots/race.jpg" data-alt="A racing game on the top screen and a black controller on the bottom." data-caption="A game on the top screen, with both hands on the pad.">
-            <img src="/shots/race-thumb.jpg" alt="" />
-          </button>
-          <button type="button" role="tab" aria-label="Color" data-src="/shots/color.jpg" data-alt="A game on the top screen and a purple controller on the bottom." data-caption="Eight controller colors.">
-            <img src="/shots/color-thumb.jpg" alt="" />
-          </button>
-          <button type="button" role="tab" aria-label="Layout" data-src="/shots/layout.jpg" data-alt="The layout editor over the Xbox page, with a blue controller and a handle on each control." data-caption="Drag any control, then save the layout.">
-            <img src="/shots/layout-thumb.jpg" alt="" />
-          </button>
-          <button type="button" role="tab" aria-label="Demo" data-src="/shots/demo.jpg" data-alt="Demo mode on the top screen, with a grid and a green dot, and a black controller below." data-caption="Demo mode, before you start a game.">
-            <img src="/shots/demo-thumb.jpg" alt="" />
-          </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <canvas class="wave" aria-hidden="true"></canvas>
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <h1 class="lockup">
+              <img class="logo logo-dark" src="/logo.webp" alt="XDuo" width="420" height="134" /><img class="logo logo-light" src="/logo-on-light.webp?v=3" alt="XDuo" width="420" height="134" />
+              <span class="line">Xbox Cloud Gaming for <em>iPhone Duo</em></span>
+            </h1>
+            <p class="lede">
+              Play Xbox Cloud Gaming on your Duo with the game on the top screen
+              and a full controller on the bottom. Turn it sideways to fill the
+              screen, connect your own controller, or make the on-screen
+              controller yours with your own layout and colors.
+            </p>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://apps.apple.com/us/app/xduo/id6840231447">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+                Download on the App Store
+              </a>
+              <a class="btn btn-ghost" href="#how">See how it works</a>
+            </div>
+          </div>
+
+          <figure class="viewer" aria-roledescription="carousel" aria-label="XDuo screenshots">
+            <div class="stage">
+              <div class="bezel">
+                <img
+                  id="shot"
+                  src="/shots/play.jpg"
+                  width="960"
+                  height="1365"
+                  fetchpriority="high"
+                  draggable="false"
+                  alt="Xbox Cloud Gaming on the top screen and a black controller on the bottom."
+                />
+              </div>
+              <button type="button" class="step prev" data-step="-1" aria-label="Previous screenshot"></button>
+              <button type="button" class="step next" data-step="1" aria-label="Next screenshot"></button>
+            </div>
+            <figcaption aria-live="polite">Open in portrait. The game is on top and the controller is on the bottom.</figcaption>
+            <div class="thumbs" role="tablist" aria-label="Screenshots">
+              <button type="button" role="tab" aria-selected="true" aria-label="Play" data-src="/shots/play.jpg" data-alt="Xbox Cloud Gaming on the top screen and a black controller on the bottom." data-caption="Open in portrait. The game is on top and the controller is on the bottom.">
+                <img src="/shots/play-thumb.jpg" alt="" width="120" height="170" />
+              </button>
+              <button type="button" role="tab" aria-selected="false" aria-label="Game" data-src="/shots/gta.jpg" data-alt="Grand Theft Auto VI on the top screen and a black controller on the bottom." data-caption="True split-screen gameplay, with on-screen controls below.">
+                <img src="/shots/gta-thumb.jpg" alt="" width="120" height="170" />
+              </button>
+              <button type="button" role="tab" aria-selected="false" aria-label="Color" data-src="/shots/color.jpg" data-alt="A game on the top screen and a purple controller on the bottom." data-caption="Eight controller colors.">
+                <img src="/shots/color-thumb.jpg" alt="" width="120" height="170" />
+              </button>
+              <button type="button" role="tab" aria-selected="false" aria-label="Layout" data-src="/shots/layout.jpg" data-alt="The layout editor over the Xbox page, with a blue controller and a handle on each control." data-caption="Drag any control, then save the layout.">
+                <img src="/shots/layout-thumb.jpg" alt="" width="120" height="170" />
+              </button>
+              <button type="button" role="tab" aria-selected="false" aria-label="Demo" data-src="/shots/demo.jpg" data-alt="Demo mode on the top screen, with a grid and a green dot, and a black controller below." data-caption="Demo mode, before you start a game.">
+                <img src="/shots/demo-thumb.jpg" alt="" width="120" height="170" />
+              </button>
+            </div>
+          </figure>
         </div>
-      </figure>
-      <script src="/viewer.js"></script>
+      </section>
 
-      <p>
-        Hold the Duo open in portrait. The game stays on the top screen. A
-        full controller fills the bottom screen, with the hinge between them,
-        so you can watch the game and keep both hands on the pad.
-      </p>
-      <p>
-        Turn it sideways, open or closed, and the game fills the screen.
-        Connect a controller and the on-screen pad hides. That is the Auto
-        default. Choose On-Screen or Physical from the Controller tools.
-      </p>
-      <p>
-        Sign in on the Xbox page with the Microsoft account that has Game Pass
-        Ultimate, then start a game.
-      </p>
-      <ul>
-        <li>A full controller: two sticks, a D-pad, A B X Y, bumpers, triggers, View, Menu, and the Xbox button.</li>
-        <li>Your own controller. Auto hides the on-screen pad when one connects. Choose On-Screen or Physical from the Controller tools.</li>
-        <li>The Xbox button opens the Xbox Cloud Gaming guide over the game.</li>
-        <li>Haptics on each button press, with a switch to turn them off.</li>
-        <li>Drag any control, save the layout, and switch back to it later.</li>
-        <li>Eight controller colors.</li>
-        <li>In landscape, open or closed, the game fills the screen. With the pad showing, fill the top screen so the picture uses the whole panel.</li>
-        <li>A Demo mode to try the pad before you start a game.</li>
-      </ul>
-      <p>
-        XDuo is an independent app by Brett Ede. Xbox, Xbox Cloud Gaming, and
-        Game Pass are Microsoft names. You play with your own Game Pass
-        Ultimate membership.
-      </p>
+      <section id="how" class="rule">
+        <div class="wrap ways">
+          <div class="section-head">
+            <h2>Optimized for the iPhone Duo.</h2>
+            <p>Multiple ways to play, open or closed. XDuo follows how you hold it, so there’s no setting to change.</p>
+          </div>
 
-      <footer>
-        <a href="/privacy">Privacy</a> &middot;
-        <a href="/support">Support</a> &middot;
-        <a href="/terms">Terms</a> &middot;
-        <a href="mailto:hi@brettt.com">hi@brettt.com</a>
-      </footer>
+          <div class="ways-stage" aria-hidden="true">
+            <div class="scene is-active" data-way="0">
+              <div class="rig rig-open">
+                <div class="lid"><div class="panel"><img src="/ways/open-top.jpg" alt="" width="960" height="682" loading="lazy" /></div></div>
+                <div class="base"><div class="panel"><img src="/ways/open-bottom.jpg" alt="" width="960" height="683" loading="lazy" /></div></div>
+              </div>
+              <div class="floor"></div>
+            </div>
+            <div class="scene" data-way="1">
+              <div class="rig rig-tall">
+                <div class="panel"><img src="/ways/closed-play.jpg" alt="" width="700" height="1018" loading="lazy" /></div>
+              </div>
+              <div class="floor"></div>
+            </div>
+            <div class="scene" data-way="2">
+              <div class="rig rig-flat">
+                <div class="panel"><img src="/ways/stream.jpg" alt="" width="1400" height="787" loading="lazy" /><span class="crease"></span></div>
+              </div>
+              <div class="floor"></div>
+            </div>
+            <div class="scene" data-way="3">
+              <div class="rig rig-closed">
+                <div class="panel"><img src="/ways/stream.jpg" alt="" width="1400" height="787" loading="lazy" /></div>
+                <span class="stand"></span>
+              </div>
+              <span class="link"><i></i><i></i><i></i></span>
+              <svg class="pad" viewBox="0 0 300 210" fill="none">
+                <defs>
+                  <linearGradient id="padFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#30383e"/><stop offset=".45" stop-color="#1a1f23"/><stop offset="1" stop-color="#0c0f11"/></linearGradient>
+                  <radialGradient id="padSheen" cx=".5" cy=".12" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="padBumper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a535a"/><stop offset="1" stop-color="#22282c"/></linearGradient>
+                  <radialGradient id="padWell" cx=".5" cy=".42" r=".6"><stop offset=".6" stop-color="#07090a"/><stop offset="1" stop-color="#1a1f23"/></radialGradient>
+                  <radialGradient id="padCap" cx=".4" cy=".32" r=".8"><stop offset="0" stop-color="#4b545b"/><stop offset=".55" stop-color="#262c31"/><stop offset="1" stop-color="#14181b"/></radialGradient>
+                  <radialGradient id="padDish" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#1c2125"/><stop offset="1" stop-color="#2c3338"/></radialGradient>
+                  <linearGradient id="padCross" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4249"/><stop offset="1" stop-color="#1b2024"/></linearGradient>
+                  <radialGradient id="padKey" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#2c3237"/><stop offset="1" stop-color="#050607"/></radialGradient>
+                  <filter id="padGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+                </defs>
+                <!-- bumpers, peeking above the shoulders -->
+                <path d="M40 60C50 38 74 26 106 27C118 27 128 30 134 34" stroke="url(#padBumper)" stroke-width="13" stroke-linecap="round"/>
+                <path d="M260 60C250 38 226 26 194 27C182 27 172 30 166 34" stroke="url(#padBumper)" stroke-width="13" stroke-linecap="round"/>
+                <!-- body -->
+                <path d="M150 38C176 38 198 32 220 34C246 36 262 50 270 72C280 100 290 140 290 164C290 186 276 198 260 196C246 194 236 182 226 166C216 150 206 140 186 138H114C94 140 84 150 74 166C64 182 54 194 40 196C24 198 10 186 10 164C10 140 20 100 30 72C38 50 54 36 80 34C102 32 124 38 150 38Z" fill="url(#padFace)"/>
+                <path d="M150 38C176 38 198 32 220 34C246 36 262 50 270 72C280 100 290 140 290 164C290 186 276 198 260 196C246 194 236 182 226 166C216 150 206 140 186 138H114C94 140 84 150 74 166C64 182 54 194 40 196C24 198 10 186 10 164C10 140 20 100 30 72C38 50 54 36 80 34C102 32 124 38 150 38Z" fill="url(#padSheen)" stroke="#70ea1a" stroke-opacity=".22" stroke-width="1.2"/>
+                <path d="M84 39C104 37 126 42 150 42C174 42 196 37 216 39" stroke="#fff" stroke-opacity=".09" stroke-width="1.5" stroke-linecap="round"/>
+                <!-- guide button with a soft lime glow -->
+                <circle cx="150" cy="58" r="10.5" fill="#0a0c0e"/>
+                <circle cx="150" cy="58" r="8.5" fill="url(#padKey)"/>
+                <circle cx="150" cy="58" r="6" stroke="#70ea1a" stroke-width="2.4" filter="url(#padGlow)" opacity=".9"/>
+                <circle cx="150" cy="58" r="6" stroke="#b8ff80" stroke-width="1.1"/>
+                <!-- view, menu, share -->
+                <circle cx="130" cy="80" r="5.5" fill="url(#padKey)" stroke="#2b3237" stroke-width=".8"/>
+                <path d="M127.6 78.6h3v2.2h-3zM129.4 80.4h3v2.2h-3z" stroke="#8a949b" stroke-width=".7"/>
+                <circle cx="170" cy="80" r="5.5" fill="url(#padKey)" stroke="#2b3237" stroke-width=".8"/>
+                <path d="M167.6 78.4h4.8M167.6 80h4.8M167.6 81.6h4.8" stroke="#8a949b" stroke-width=".7"/>
+                <rect x="144" y="94" width="12" height="5.5" rx="2.75" fill="url(#padKey)" stroke="#2b3237" stroke-width=".8"/>
+                <!-- left stick -->
+                <circle cx="88" cy="80" r="22" fill="url(#padWell)" stroke="#2a3136" stroke-width="1"/>
+                <circle cx="88" cy="80" r="16" fill="url(#padCap)"/>
+                <circle cx="88" cy="80" r="14.2" stroke="#0d1012" stroke-width="2.2" stroke-dasharray="1.4 1.8"/>
+                <circle cx="88" cy="81" r="10" fill="url(#padDish)"/>
+                <path d="M77 74a12.5 12.5 0 0 1 9-6" stroke="#fff" stroke-opacity=".18" stroke-width="1.2" stroke-linecap="round"/>
+                <!-- d-pad in its round well -->
+                <circle cx="116" cy="114" r="18" fill="url(#padWell)" stroke="#2a3136" stroke-width="1"/>
+                <path d="M111 101.5h10a1.5 1.5 0 0 1 1.5 1.5v6.5h6.5a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5h-6.5v6.5a1.5 1.5 0 0 1-1.5 1.5h-10a1.5 1.5 0 0 1-1.5-1.5v-6.5h-6.5a1.5 1.5 0 0 1-1.5-1.5v-6a1.5 1.5 0 0 1 1.5-1.5h6.5v-6.5a1.5 1.5 0 0 1 1.5-1.5z" transform="translate(-1 -1)" fill="url(#padCross)" stroke="#0d1012" stroke-width=".8"/>
+                <circle cx="115" cy="113" r="2.4" fill="#15191c"/>
+                <!-- right stick -->
+                <circle cx="184" cy="114" r="20" fill="url(#padWell)" stroke="#2a3136" stroke-width="1"/>
+                <circle cx="184" cy="114" r="14.5" fill="url(#padCap)"/>
+                <circle cx="184" cy="114" r="12.8" stroke="#0d1012" stroke-width="2" stroke-dasharray="1.3 1.7"/>
+                <circle cx="184" cy="115" r="9" fill="url(#padDish)"/>
+                <path d="M174 109a11.5 11.5 0 0 1 8-5.5" stroke="#fff" stroke-opacity=".18" stroke-width="1.2" stroke-linecap="round"/>
+                <!-- A B X Y -->
+                <g font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="800" text-anchor="middle">
+                  <circle cx="218" cy="64" r="9" fill="url(#padKey)" stroke="#2b3237" stroke-width=".8"/><text x="218" y="67.4" fill="#f4c623">Y</text>
+                  <circle cx="203" cy="79" r="9" fill="url(#padKey)" stroke="#2b3237" stroke-width=".8"/><text x="203" y="82.4" fill="#2f8cf0">X</text>
+                  <circle cx="233" cy="79" r="9" fill="url(#padKey)" stroke="#2b3237" stroke-width=".8"/><text x="233" y="82.4" fill="#ef3b3b">B</text>
+                  <circle cx="218" cy="94" r="9" fill="url(#padKey)" stroke="#2b3237" stroke-width=".8"/><text x="218" y="97.4" fill="#46d23c">A</text>
+                </g>
+              </svg>
+              <div class="floor"></div>
+            </div>
+          </div>
+
+          <div class="ways-list">
+            <button type="button" class="way is-active" aria-pressed="true" data-way="0">
+              <span class="way-title">Open, in portrait</span>
+              <span class="way-text">The game is on the top screen and a full controller is on the bottom. You can also fill the top screen so the picture uses the whole panel.</span>
+              <span class="way-progress"></span>
+            </button>
+            <button type="button" class="way" aria-pressed="false" data-way="1">
+              <span class="way-title">Closed, in portrait</span>
+              <span class="way-text">The outer screen splits the same way, with the game on top and the controller below.</span>
+              <span class="way-progress"></span>
+            </button>
+            <button type="button" class="way" aria-pressed="false" data-way="2">
+              <span class="way-title">Sideways, open or closed</span>
+              <span class="way-text">Turn the Duo and the game fills the screen. Play with a connected controller.</span>
+              <span class="way-progress"></span>
+            </button>
+            <button type="button" class="way" aria-pressed="false" data-way="3">
+              <span class="way-title">Your own controller</span>
+              <span class="way-text">Connect one and the on-screen pad hides. That is the Auto default. You can also choose On-Screen or Physical.</span>
+              <span class="way-progress"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="rule">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>A full controller on the bottom screen.</h2>
+            <p>Every stick, button, and trigger a game expects, laid out where your hands want them.</p>
+          </div>
+          <div class="features">
+            <div class="feature">
+              <div class="key" aria-hidden="true">
+                <div class="abxy"><b class="y">Y</b><b class="x">X</b><b class="b">B</b><b class="a">A</b></div>
+              </div>
+              <h3>Every button</h3>
+              <p>Two sticks, a D-pad, A B X Y, bumpers, triggers, View, Menu, and the Xbox button.</p>
+            </div>
+            <div class="feature">
+              <div class="key" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15h12a5 5 0 0 1 5 5.6c-.4 3-1.6 4.4-3.4 4.4-1.5 0-2.3-1.2-3.3-2.7h-8.6c-1 1.5-1.8 2.7-3.3 2.7-1.8 0-3-1.4-3.4-4.4A5 5 0 0 1 10 15z" stroke="#eef3ec" stroke-width="1.8"/><path d="M10 18.5v3.5M8.25 20.25h3.5" stroke="#eef3ec" stroke-width="1.6"/><circle cx="21.5" cy="19" r="1.2" fill="#46d23c"/><circle cx="24" cy="21.2" r="1.2" fill="#ef3b3b"/><path d="M11.5 9.5a6.5 6.5 0 0 1 9 0M13.8 11.8a3.2 3.2 0 0 1 4.4 0" stroke="#70ea1a" stroke-width="1.8"/></svg>
+              </div>
+              <h3>Your own controller</h3>
+              <p>Auto hides the on-screen pad when one connects. Choose On-Screen or Physical any time.</p>
+            </div>
+            <div class="feature">
+              <div class="key" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="13" fill="#0b0d0f" stroke="#2c3339"/><circle cx="16" cy="16" r="10.5" fill="#f1f3f2"/><path d="M12 12l8 8M20 12l-8 8" stroke="#111416" stroke-width="2.6" stroke-linecap="round"/></svg>
+              </div>
+              <h3>The Xbox guide</h3>
+              <p>The Xbox button opens the Xbox Cloud Gaming guide over the game.</p>
+            </div>
+            <div class="feature">
+              <div class="key" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 34 34" fill="none"><path d="M7 9.5a12.5 12.5 0 0 0 0 15M27 9.5a12.5 12.5 0 0 1 0 15" stroke="#70ea1a" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/><path d="M10.5 12a8.5 8.5 0 0 0 0 10M23.5 12a8.5 8.5 0 0 1 0 10" stroke="#70ea1a" stroke-width="1.6" stroke-linecap="round"/><circle cx="17" cy="17" r="6.5" fill="#0b0d0f" stroke="#2c3339"/><text x="17" y="20.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="800" fill="#46d23c">A</text></svg>
+              </div>
+              <h3>Haptics</h3>
+              <p>A tap you can feel on each button press, with a switch to turn it off.</p>
+            </div>
+            <div class="feature">
+              <div class="key" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 34 34" fill="none"><rect x="4.5" y="6.5" width="21" height="19" rx="4" stroke="#70ea1a" stroke-opacity=".7"/><circle cx="15" cy="16" r="6" fill="#0b0d0f" stroke="#3b4650" stroke-width="1.5"/><circle cx="15" cy="16" r="3.2" fill="#2a3138"/><rect x="22.5" y="22.5" width="6" height="6" rx="1.2" fill="#70ea1a"/></svg>
+              </div>
+              <h3>Your layout</h3>
+              <p>Drag any control, save the layout, and switch back to it later.</p>
+            </div>
+            <div class="feature">
+              <div class="key" aria-hidden="true">
+                <div class="swatches">
+                  <i style="background:#1c1d20"></i><i style="background:#f2f2f2"></i><i style="background:#2e5bd6"></i><i style="background:#e0352b"></i>
+                  <i style="background:#d6e021"></i><i style="background:#e8407f"></i><i style="background:#3ab54a"></i><i style="background:#6b3fa8"></i>
+                </div>
+              </div>
+              <h3>Eight colors</h3>
+              <p>Pick the controller color that suits the game.</p>
+            </div>
+            <div class="feature">
+              <div class="key" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 34 34" fill="none"><rect x="3.5" y="9" width="27" height="16" rx="3.5" stroke="#eef3ec" stroke-opacity=".55" stroke-width="1.5"/><rect x="6" y="11.5" width="22" height="11" rx="1.8" fill="#70ea1a" fill-opacity=".28"/><path d="M15 14.2l5 2.8-5 2.8z" fill="#70ea1a"/></svg>
+              </div>
+              <h3>Full screen</h3>
+              <p>Turn the Duo sideways, open or closed, and the game fills the screen.</p>
+            </div>
+            <div class="feature">
+              <div class="key" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 34 34" fill="none"><rect x="5" y="5" width="24" height="24" rx="4" fill="#0a0f0b" stroke="#25302a"/><path d="M11 5v24M17 5v24M23 5v24M5 11h24M5 17h24M5 23h24" stroke="#70ea1a" stroke-opacity=".14"/><path d="M17 10v7" stroke="#70ea1a" stroke-opacity=".6" stroke-width="1.4" stroke-linecap="round"/><circle cx="17" cy="19" r="2.8" fill="#70ea1a"/><circle cx="17" cy="19" r="5" fill="#70ea1a" fill-opacity=".18"/></svg>
+              </div>
+              <h3>Demo mode</h3>
+              <p>Try the pad on a simple playfield before you start a game.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="start" class="rule">
+        <div class="wrap steps-grid">
+          <div class="section-head">
+            <h2>Three steps to your first game.</h2>
+            <p>XDuo has no account of its own. It uses your Microsoft account and your Game Pass membership.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://apps.apple.com/us/app/xduo/id6840231447">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+                Download on the App Store
+              </a>
+            </div>
+          </div>
+          <ol class="steps">
+            <li>
+              <h3>Open the Duo in portrait</h3>
+              <p>The Xbox page loads on the top screen and the controller appears on the bottom.</p>
+            </li>
+            <li>
+              <h3>Sign in on the Xbox page</h3>
+              <p>Use the Microsoft account that has Game Pass. You sign in with Microsoft, not with XDuo.</p>
+            </li>
+            <li>
+              <h3>Start a game</h3>
+              <p>Pick a game from your library and play with the pad, or connect your own controller.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="faq" class="rule">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Questions</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>Do I need Game Pass?</summary>
+              <p>Yes. XDuo plays Xbox Cloud Gaming, which needs a Game Pass membership on your Microsoft account. Billing and the game catalog are Microsoft’s.</p>
+            </details>
+            <details>
+              <summary>Can I use my own controller?</summary>
+              <p>Yes. Connect one and the on-screen pad hides. That is the Auto default. Open the Controller tools and use the Type row to choose On-Screen or Physical.</p>
+            </details>
+            <details>
+              <summary>Does XDuo collect my data?</summary>
+              <p>No. Your layout, colors, and settings stay on your iPhone. XDuo has no account and sends nothing to the developer. Read the <a href="/privacy">Privacy Policy</a>.</p>
+            </details>
+            <details>
+              <summary>The top screen is black after I come back to the app.</summary>
+              <p>iOS can close the Xbox page while the app is away. XDuo loads it again when you come back. If it doesn’t, use Reload in the pad tools.</p>
+            </details>
+          </div>
+          <div class="band">
+            <img src="/mark.webp" alt="" width="96" height="96" loading="lazy" />
+            <h2>Questions or ideas?</h2>
+            <p>XDuo gets better with your feedback. Send a note anytime, or find answers on the Support page.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="mailto:hi@brettt.com">Email hi@brettt.com</a>
+              <a class="btn btn-ghost" href="/support">Support page</a>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <footer class="foot">
+      <div class="wrap foot-inner">
+        <a class="brand" href="/">
+          <img class="logo logo-dark" src="/logo.webp" alt="XDuo" width="138" height="44" loading="lazy" /><img class="logo logo-light" src="/logo-on-light.webp?v=3" alt="XDuo" width="138" height="44" loading="lazy" />
+        </a>
+        <nav aria-label="Footer">
+          <a href="/support">Support</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+          <a href="mailto:hi@brettt.com">hi@brettt.com</a>
+        </nav>
+        <p class="note">XDuo is an independent app by Brett Ede. Xbox, Xbox Cloud Gaming, and Game Pass are Microsoft names. You play with your own Game Pass membership.</p>
+      </div>
+    </footer>
+
+    <script src="/theme.js"></script>
+    <script src="/viewer.js"></script>
+    <script src="/wave.js"></script>
+    <script src="/ways.js"></script>
   </body>
 </html>
