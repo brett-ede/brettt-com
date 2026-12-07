@@ -18,9 +18,13 @@ export function Work() {
 
   return (
     <article
-      className={
-        project.gallery === 'app-screens' ? 'case case-app-screens' : 'case'
-      }
+      className={[
+        'case',
+        project.gallery === 'app-screens' ? 'case-app-screens' : '',
+        project.rounded ? 'case-rounded' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
     >
       <header className="hero compact">
         <p className="kicker">
