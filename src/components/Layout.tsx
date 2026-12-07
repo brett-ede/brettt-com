@@ -30,20 +30,20 @@ export function Layout() {
         Skip to content
       </a>
       <header className="site-header">
-        <NavLink to="/" className="wordmark" end>
-          brettt
-        </NavLink>
-        <div className="header-tools">
+        <div className="brand">
+          <NavLink to="/" className="wordmark" end>
+            brettt
+          </NavLink>
           <ThemeSwitch />
-          <nav aria-label="Primary">
-            <NavLink to="/" className={navClass} end>
-              Work
-            </NavLink>
-            <NavLink to="/contact" className={navClass}>
-              About
-            </NavLink>
-          </nav>
         </div>
+        <nav aria-label="Primary">
+          <NavLink to="/" className={navClass} end>
+            Work
+          </NavLink>
+          <NavLink to="/contact" className={navClass}>
+            About
+          </NavLink>
+        </nav>
       </header>
       <main id="main">
         <Outlet />

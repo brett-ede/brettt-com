@@ -176,7 +176,7 @@ textarea {
   background: var(--bg);
 }
 
-.header-tools,
+.brand,
 .site-header nav,
 .footer-links {
   display: flex;
@@ -184,32 +184,47 @@ textarea {
   gap: 1.1rem;
 }
 
-.theme-switch {
-  display: inline-flex;
-  border: 1px solid var(--rule);
+.brand {
+  gap: 0.7rem;
 }
 
-.theme-switch button {
-  width: 1.85rem;
-  height: 1.85rem;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--mute);
-  cursor: pointer;
-  display: grid;
+.theme-toggle {
+  display: inline-grid;
   place-items: center;
+  width: 2.625rem;
+  height: 2.625rem;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
-.theme-switch button + button {
-  border-left: 1px solid var(--rule);
+.theme-toggle:hover {
+  border-color: var(--mark);
 }
 
-.theme-switch button:hover,
-.theme-switch button[aria-pressed='true'] {
-  background: var(--mark);
-  color: var(--on-mark);
+.theme-toggle svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.theme-toggle .sun {
+  display: none;
+}
+
+[data-theme='dark'] .theme-toggle .sun {
+  display: block;
+}
+
+[data-theme='dark'] .theme-toggle .moon {
+  display: none;
 }
 
 .wordmark,
@@ -579,10 +594,6 @@ textarea {
   }
 
   .work-row {
-    gap: 0.7rem;
-  }
-
-  .header-tools {
     gap: 0.7rem;
   }
 
