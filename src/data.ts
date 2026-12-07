@@ -106,7 +106,6 @@ export type WorkProject = {
   cover: string
   images: { src: string; alt: string }[]
   gallery?: 'app-screens'
-  rounded?: boolean
 }
 
 export const work: WorkProject[] = [
@@ -127,7 +126,6 @@ export const work: WorkProject[] = [
       'Split-screen play on iPhone Duo: watch the game, keep both hands on the pad.',
     cover: '/images/xduo-thumb.jpg',
     gallery: 'app-screens',
-    rounded: true,
     images: [
       {
         src: '/images/xduo-cover.jpg',
