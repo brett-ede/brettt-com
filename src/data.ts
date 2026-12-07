@@ -87,6 +87,7 @@ export const experience = [
 ]
 
 export type WorkSlug =
+  | 'xduo'
   | 'worthy'
   | 'eventbrite-app-marketplace'
   | 'eventbrite-developer-platform'
@@ -108,6 +109,54 @@ export type WorkProject = {
 }
 
 export const work: WorkProject[] = [
+  {
+    slug: 'xduo',
+    title: 'XDuo',
+    dates: '2026 – current',
+    href: '/work/xduo',
+    website: 'https://xduo.brettt.com',
+    websiteLabel: 'Visit XDuo',
+    summary:
+      'Xbox Cloud Gaming on iPhone Duo — the game on the top screen, a full controller on the bottom.',
+    body: [
+      'A Duo in portrait is two screens with a hinge between them. XDuo puts Xbox Cloud Gaming on the top and a full controller on the bottom, so you can watch the game and keep both hands on the pad.',
+      'Turn it sideways, open or closed, and the game fills the screen. Connect your own controller and the on-screen pad hides. Drag any control, save the layout, pick a color, and try the pad in Demo before you start a match. Sign in with the Microsoft account that has Game Pass Ultimate.',
+    ],
+    result:
+      'Split-screen play on iPhone Duo: watch the game, keep both hands on the pad.',
+    cover: '/images/xduo-thumb.jpg',
+    gallery: 'app-screens',
+    images: [
+      {
+        src: '/images/xduo-cover.jpg',
+        alt: 'XDuo on iPhone Duo — Xbox Cloud Gaming on the top screen and a full controller on the bottom',
+      },
+      {
+        src: '/images/xduo-play.jpg',
+        alt: 'Xbox Cloud Gaming on the top screen and a black controller on the bottom',
+      },
+      {
+        src: '/images/xduo-library.jpg',
+        alt: 'A signed-in Xbox library on the top screen and a black controller on the bottom',
+      },
+      {
+        src: '/images/xduo-race.jpg',
+        alt: 'A racing game on the top screen, with both hands on the pad',
+      },
+      {
+        src: '/images/xduo-color.jpg',
+        alt: 'A game on the top screen and a purple controller on the bottom',
+      },
+      {
+        src: '/images/xduo-layout.jpg',
+        alt: 'The layout editor over the Xbox page, with handles on each control',
+      },
+      {
+        src: '/images/xduo-demo.jpg',
+        alt: 'Demo mode on the top screen, with a grid and a green dot, and a black controller below',
+      },
+    ],
+  },
   {
     slug: 'worthy',
     title: 'Worthy',
