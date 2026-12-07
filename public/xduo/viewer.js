@@ -10,7 +10,17 @@
   function show(next) {
     index = (next + tabs.length) % tabs.length;
     const tab = tabs[index];
-    img.src = tab.dataset.src;
+    const src = tab.dataset.src;
+    if (img.getAttribute("src") !== src) {
+      img.classList.add("fading");
+      const loaded = new Image();
+      loaded.onload = loaded.onerror = () => {
+        if (tabs[index] !== tab) return;
+        img.src = src;
+        img.classList.remove("fading");
+      };
+      loaded.src = src;
+    }
     img.alt = tab.dataset.alt;
     caption.textContent = tab.dataset.caption;
     tabs.forEach((item, i) => {
@@ -30,8 +40,13 @@
     if (tab) show(tabs.indexOf(tab));
   });
 
+  const warm = () => tabs.forEach((tab) => { new Image().src = tab.dataset.src; });
+  if ("requestIdleCallback" in window) requestIdleCallback(warm);
+  else setTimeout(warm, 1500);
+
   document.addEventListener("keydown", (event) => {
     if (event.altKey || event.metaKey || event.ctrlKey) return;
+    if (event.target.closest("input, textarea, select, summary")) return;
     if (event.key === "ArrowLeft") show(index - 1);
     if (event.key === "ArrowRight") show(index + 1);
   });
