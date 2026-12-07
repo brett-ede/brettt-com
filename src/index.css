@@ -1,10 +1,28 @@
 :root {
+  color-scheme: light;
   --bg: #f3f3f0;
   --ink: #0d0d0c;
   --mute: #5c5c56;
   --rule: #0d0d0c;
   --mark: #c6ff3d;
+  --on-mark: #0d0d0c;
   --paper: #fff;
+  --media: #dddcd6;
+  --danger: #9a1c12;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #141412;
+  --ink: #f3f3f0;
+  --mute: #b0b0a6;
+  --rule: #e8e8e2;
+  --mark: #c6ff3d;
+  --on-mark: #0d0d0c;
+  --paper: #1c1c1a;
+  --media: #242420;
+  --danger: #ff8d82;
+}
   --sans: 'Bricolage Grotesque', 'Avenir Next', sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
   --page: min(1180px, calc(100% - 2.5rem));
@@ -18,6 +36,7 @@
 
 html {
   scroll-behavior: auto;
+  background: var(--bg);
 }
 
 body {
@@ -45,6 +64,7 @@ a {
 
 a:hover {
   background: var(--mark);
+  color: var(--on-mark);
   text-decoration: none;
 }
 
@@ -152,10 +172,40 @@ textarea {
   background: var(--bg);
 }
 
+.header-tools,
 .site-header nav,
 .footer-links {
   display: flex;
+  align-items: center;
   gap: 1.1rem;
+}
+
+.theme-switch {
+  display: inline-flex;
+  border: 1px solid var(--rule);
+}
+
+.theme-switch button {
+  width: 1.85rem;
+  height: 1.85rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--mute);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.theme-switch button + button {
+  border-left: 1px solid var(--rule);
+}
+
+.theme-switch button:hover,
+.theme-switch button[aria-pressed='true'] {
+  background: var(--mark);
+  color: var(--on-mark);
 }
 
 .wordmark,
@@ -172,6 +222,7 @@ textarea {
 .wordmark:hover,
 .nav-link:hover {
   background: var(--mark);
+  color: var(--on-mark);
 }
 
 .site-footer span {
@@ -191,7 +242,7 @@ textarea {
 }
 
 .nav-link.is-active {
-  color: var(--ink);
+  color: var(--on-mark);
   background: var(--mark);
 }
 
@@ -246,6 +297,7 @@ textarea {
 
 .button:hover {
   background: var(--mark);
+  color: var(--on-mark);
 }
 
 .button:disabled {
@@ -286,6 +338,7 @@ textarea {
 
 .work-row:hover h3 {
   background: var(--mark);
+  color: var(--on-mark);
 }
 
 .work-copy {
@@ -305,7 +358,7 @@ textarea {
 }
 
 .work-media {
-  background: #dddcd6;
+  background: var(--media);
   min-height: 220px;
   overflow: hidden;
 }
@@ -410,13 +463,13 @@ textarea {
 }
 
 .form-error {
-  color: #9a1c12;
+  color: var(--danger);
 }
 
 .case-hero-image,
 .case-gallery figure {
   margin: 0;
-  background: #dddcd6;
+  background: var(--media);
 }
 
 .case h1 {
@@ -500,6 +553,7 @@ textarea {
 
 .more-work a:hover span:nth-child(2) {
   background: var(--mark);
+  color: var(--on-mark);
 }
 
 @media (max-width: 860px) {
@@ -521,6 +575,10 @@ textarea {
   }
 
   .work-row {
+    gap: 0.7rem;
+  }
+
+  .header-tools {
     gap: 0.7rem;
   }
 
