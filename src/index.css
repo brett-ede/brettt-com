@@ -9,6 +9,9 @@
   --paper: #fff;
   --media: #dddcd6;
   --danger: #9a1c12;
+  --sans: 'Bricolage Grotesque', 'Avenir Next', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --page: min(1180px, calc(100% - 2.5rem));
 }
 
 [data-theme='dark'] {
@@ -23,10 +26,6 @@
   --media: #242420;
   --danger: #ff8d82;
 }
-  --sans: 'Bricolage Grotesque', 'Avenir Next', sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --page: min(1180px, calc(100% - 2.5rem));
-}
 
 *,
 *::before,
@@ -37,6 +36,11 @@
 html {
   scroll-behavior: auto;
   background: var(--bg);
+}
+
+::selection {
+  background: var(--mark);
+  color: var(--on-mark);
 }
 
 body {

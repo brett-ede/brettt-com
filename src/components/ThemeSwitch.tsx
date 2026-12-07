@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { applyTheme, readTheme, saveTheme, type ThemeChoice } from '../theme'
+import { THEME_KEY, applyTheme, readTheme, saveTheme, type ThemeChoice } from '../theme'
 
 const choices: { id: ThemeChoice; label: string }[] = [
   { id: 'light', label: 'Light' },
@@ -19,8 +19,18 @@ export function ThemeSwitch() {
     const onChange = (event: MediaQueryListEvent) => {
       if (readTheme() === 'system') applyTheme('system', event.matches)
     }
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== THEME_KEY) return
+      const next = readTheme()
+      setChoice(next)
+      applyTheme(next)
+    }
     media.addEventListener('change', onChange)
-    return () => media.removeEventListener('change', onChange)
+    window.addEventListener('storage', onStorage)
+    return () => {
+      media.removeEventListener('change', onChange)
+      window.removeEventListener('storage', onStorage)
+    }
   }, [])
 
   return (
