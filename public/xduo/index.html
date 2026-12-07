@@ -19,14 +19,41 @@
         <p class="tagline">Xbox Cloud Gaming on iPhone Duo.</p>
       </header>
 
-      <figure class="shot">
-        <img
-          src="/play.png"
-          width="900"
-          height="1279"
-          alt="XDuo open in portrait, with Xbox Cloud Gaming on the top screen and the controller on the bottom."
-        />
+      <figure class="viewer">
+        <div class="stage">
+          <img
+            id="shot"
+            src="/shots/play.jpg"
+            width="720"
+            height="1023"
+            alt="Xbox Cloud Gaming on the top screen and a black controller on the bottom."
+          />
+          <button type="button" class="step prev" data-step="-1" aria-label="Previous screenshot"></button>
+          <button type="button" class="step next" data-step="1" aria-label="Next screenshot"></button>
+        </div>
+        <figcaption>Open in portrait. The game is on top and the controller is on the bottom.</figcaption>
+        <div class="thumbs" role="tablist" aria-label="Screenshots">
+          <button type="button" role="tab" aria-selected="true" aria-label="Play" data-src="/shots/play.jpg" data-alt="Xbox Cloud Gaming on the top screen and a black controller on the bottom." data-caption="Open in portrait. The game is on top and the controller is on the bottom.">
+            <img src="/shots/play-thumb.jpg" alt="" />
+          </button>
+          <button type="button" role="tab" aria-label="Library" data-src="/shots/library.jpg" data-alt="A signed-in Xbox library on the top screen and a black controller on the bottom." data-caption="Signed in. Your games stay on the top screen.">
+            <img src="/shots/library-thumb.jpg" alt="" />
+          </button>
+          <button type="button" role="tab" aria-label="Game" data-src="/shots/race.jpg" data-alt="A racing game on the top screen and a black controller on the bottom." data-caption="A game on the top screen, with both hands on the pad.">
+            <img src="/shots/race-thumb.jpg" alt="" />
+          </button>
+          <button type="button" role="tab" aria-label="Color" data-src="/shots/color.jpg" data-alt="A game on the top screen and a purple controller on the bottom." data-caption="Eight controller colors.">
+            <img src="/shots/color-thumb.jpg" alt="" />
+          </button>
+          <button type="button" role="tab" aria-label="Layout" data-src="/shots/layout.jpg" data-alt="The layout editor over the Xbox page, with a blue controller and a handle on each control." data-caption="Drag any control, then save the layout.">
+            <img src="/shots/layout-thumb.jpg" alt="" />
+          </button>
+          <button type="button" role="tab" aria-label="Demo" data-src="/shots/demo.jpg" data-alt="Demo mode on the top screen, with a grid and a green dot, and a black controller below." data-caption="Demo mode, before you start a game.">
+            <img src="/shots/demo-thumb.jpg" alt="" />
+          </button>
+        </div>
       </figure>
+      <script src="/viewer.js"></script>
 
       <p>
         Hold the Duo open in portrait. The game stays on the top screen. A

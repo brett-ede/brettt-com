@@ -53,11 +53,76 @@ h2 {
 p { margin: 8px 0 16px; }
 a { color: var(--accent); text-underline-offset: 3px; }
 .tagline { color: var(--muted); margin: 0; font-size: 14px; }
-.shot { margin: 28px 0 8px; }
-.shot img {
-  width: min(100%, 360px);
+.viewer { margin: 28px 0 8px; }
+.stage {
+  width: min(100%, 412px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 320px) 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  touch-action: pan-y;
+}
+.stage img,
+.prev,
+.next { grid-row: 1; }
+.stage img {
+  grid-column: 2;
+  width: 100%;
   height: auto;
   border-radius: 28px;
+  display: block;
+  background: #111;
+}
+.step {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--card);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.step:hover, .step:focus-visible { border-color: var(--accent); }
+.prev { grid-column: 1; }
+.next { grid-column: 3; }
+.step::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--fg);
+  border-bottom: 2px solid var(--fg);
+}
+.prev::before { transform: rotate(135deg); margin-left: 3px; }
+.next::before { transform: rotate(-45deg); margin-right: 3px; }
+.viewer figcaption {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 12px 0 10px;
+  text-align: center;
+}
+.thumbs {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  overflow-x: auto;
+}
+.thumbs button {
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+  flex: 0 0 auto;
+  line-height: 0;
+}
+.thumbs button[aria-selected="true"] { border-color: var(--accent); }
+.thumbs img {
+  width: 44px;
+  height: auto;
+  border-radius: 6px;
   display: block;
 }
 ul { padding-left: 22px; }
