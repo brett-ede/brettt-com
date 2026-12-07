@@ -88,11 +88,13 @@ export function Home() {
                   <p>{project.summary}</p>
                 </div>
                 <div
-                  className={
-                    project.gallery === 'app-screens'
-                      ? 'work-media work-media-top'
-                      : 'work-media'
-                  }
+                  className={[
+                    'work-media',
+                    project.gallery === 'app-screens' ? 'work-media-top' : '',
+                    project.rounded ? 'work-media-rounded' : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
                 >
                   <img src={project.cover} alt="" />
                 </div>
