@@ -477,6 +477,7 @@ h3 { font-size: 18px; font-weight: 650; margin: 0 0 6px; letter-spacing: -0.01em
   background: radial-gradient(closest-side, rgba(112, 234, 26, 0.16), transparent);
 }
 .band img { width: 96px; height: auto; display: block; margin: 0 auto 6px; }
+.band img.logo-light { width: 84px; margin: 6px auto 12px; }
 .band h2 { margin: 0 0 10px; }
 .band p { color: var(--muted); margin: 0 auto 26px; max-width: 30em; }
 .band .actions { justify-content: center; }
