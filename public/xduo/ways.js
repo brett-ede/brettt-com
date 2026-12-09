@@ -20,10 +20,14 @@
   }
 
   // Give every device panel a body: slabs stacked behind it read as the edge.
+  // Each slab is its own 3D layer, so phones get fewer: the stage is small there
+  // and the edge still reads, without the layer count that crashed Safari.
+  const slabs = matchMedia("(max-width: 940px)").matches ? 4 : 8;
   root.querySelectorAll(".ways-stage .panel").forEach((panel) => {
     const holder = panel.parentElement;
     holder.style.transformStyle = "preserve-3d";
-    for (let i = 8; i >= 1; i--) {
+    holder.style.setProperty("--n", slabs);
+    for (let i = slabs; i >= 1; i--) {
       const slab = document.createElement("span");
       slab.className = "slab";
       slab.style.setProperty("--i", i);
