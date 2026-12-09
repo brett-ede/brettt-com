@@ -274,9 +274,15 @@ h3 { font-size: 18px; font-weight: 650; margin: 0 0 6px; letter-spacing: -0.01em
   position: absolute; inset: 0; opacity: 0; pointer-events: none;
   perspective: 150cqw; perspective-origin: 50% 20%;
   transform: translateY(3cqw) scale(0.96);
-  transition: opacity 0.55s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* Hidden once it has faded out, so Safari drops the 3D layers of the scenes not shown.
+     Keeping all four scenes' layers alive ran iPhones out of memory. */
+  visibility: hidden;
+  transition: opacity 0.55s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.9s;
 }
-.scene.is-active { opacity: 1; transform: none; }
+.scene.is-active {
+  opacity: 1; transform: none; visibility: visible;
+  transition: opacity 0.55s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s;
+}
 .rig { position: absolute; transform-style: preserve-3d; transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .panel {
   position: relative; width: 100%; height: 100%; border-radius: var(--r, 3cqw);
@@ -299,7 +305,7 @@ h3 { font-size: 18px; font-weight: 650; margin: 0 0 6px; letter-spacing: -0.01em
   position: absolute; inset: 0; border-radius: var(--r, 3cqw); pointer-events: none;
   background: linear-gradient(160deg, #5a636a, #30373c 45%, #444d53);
   box-shadow: inset 0 0 0 1px rgba(112, 234, 26, 0.05);
-  transform: translateZ(calc(var(--i) * var(--t, 2cqw) / -8));
+  transform: translateZ(calc(var(--i) * var(--t, 2cqw) / var(--n, 8) * -1));
 }
 .slab:first-of-type { background: #07090b; box-shadow: inset 0 0 0 1px rgba(112, 234, 26, 0.3), 0 2cqw 4cqw rgba(0, 0, 0, 0.6); }
 .floor {
@@ -398,6 +404,8 @@ h3 { font-size: 18px; font-weight: 650; margin: 0 0 6px; letter-spacing: -0.01em
 .link i:nth-child(1) { width: 2.6cqw; height: 2.6cqw; }
 .link i:nth-child(2) { width: 5cqw; height: 5cqw; animation-delay: 0.2s; }
 .link i:nth-child(3) { width: 7.4cqw; height: 7.4cqw; animation-delay: 0.4s; }
+/* Pulse only while its scene is showing and the section is on screen. */
+.scene:not(.is-active) .link i, .ways.is-paused .link i { animation: none; }
 @keyframes link-pulse { 0%, 100% { opacity: 0.15; } 40% { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
